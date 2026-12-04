@@ -1,0 +1,68 @@
+name: Build and deploy Jupyter Book
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      BASE_URL: /${{ github.event.repository.name }}
+      HF_HOME: ${{ github.workspace }}/data/cache/huggingface
+      NLTK_DATA: ${{ github.workspace }}/data/cache/nltk
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Cache data and model assets
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/cache/huggingface
+            data/cache/nltk
+            ~/.cache/torch
+          key: ${{ runner.os }}-data-${{ hashFiles('src/preprocessing_lab/data.py', 'src/preprocessing_lab/text.py', 'book/05_imdb_representations.ipynb') }}
+          restore-keys: |
+            ${{ runner.os }}-data-
+      - name: Install locked environment
+        run: uv sync --locked --python 3.11
+      - name: Execute and build the complete book
+        run: uv run --locked jupyter book build --html --execute --execute-parallel 1
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _build/html
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

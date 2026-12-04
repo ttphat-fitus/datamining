@@ -1,0 +1,26 @@
+version: 1
+project:
+  title: "Data Preprocessing — HCMUS Data Mining"
+  description: "Reproducible tabular and text preprocessing study"
+  authors:
+    - name: "Trịnh Tấn Phát"
+      affiliations:
+        - "University of Science, VNU-HCMC"
+  github: "ttphat-fitus/datamining"
+  toc:
+    - file: book/index.md
+    - title: "Tabular data — NYC Airbnb"
+      children:
+        - file: book/01_airbnb_eda.ipynb
+        - file: book/02_airbnb_preprocessing.ipynb
+    - title: "Text data — IMDb"
+      children:
+        - file: book/03_imdb_eda.ipynb
+        - file: book/04_imdb_text_preprocessing.ipynb
+        - file: book/05_imdb_representations.ipynb
+    - file: book/report.md
+site:
+  template: book-theme
+  title: "Data Preprocessing — HCMUS Data Mining"
+  options:
+    folders: true
