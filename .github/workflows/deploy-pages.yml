@@ -20,6 +20,7 @@ jobs:
     env:
       BASE_URL: /${{ github.event.repository.name }}
       HF_HOME: ${{ github.workspace }}/data/cache/huggingface
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
       NLTK_DATA: ${{ github.workspace }}/data/cache/nltk
       HF_HUB_DISABLE_TELEMETRY: "1"
       OMP_NUM_THREADS: "1"

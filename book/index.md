@@ -1,7 +1,7 @@
 # Data Preprocessing Project
 
-**Student:** Trịnh Tấn Phát · **MSSV:** 24127485<br>
-**Course:** Data Mining and Applications — University of Science, VNU-HCMC
+**Student:** Trịnh Tấn Phát · **ID:** 24127485<br>
+**Course:** Data Mining and Applications — 24KHMT1
 
 This book documents a reproducible comparison of preprocessing methods on one mixed-type tabular dataset and one labeled text corpus. The goal is to show how data quality, representation, and preprocessing choices affect statistical summaries and downstream feature usefulness.
 
